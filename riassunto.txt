@@ -1,0 +1,34 @@
+Summary: Landing Page - Upload Documenti
+
+Descrizione
+Interfaccia client per upload di documenti tramite drag & drop o selezione manuale. Supporta anteprime per immagini, riordino tramite drag-and-drop, rimozione singola, pulizia lista e invio multipart/form-data a un endpoint /upload.
+
+Funzionalità principali
+- Area drag & drop con selezione file.
+- Upload multiplo (multiple).
+- Anteprima immagini con URL.createObjectURL.
+- Riordino elementi usando HTML5 drag & drop.
+- Rimozione singola e pulizia totale.
+- Invia i file come FormData a POST /upload.
+
+Struttura tecnica
+- Stato principale: array files con { id, file, preview }.
+- addFiles(fileList): trasforma FileList in oggetti con preview.
+- Handlers drag/drop: onDropZone, onDragOverZone.
+- Riordino: usa dataTransfer per passare l'indice di origine.
+- uploadAll(): crea FormData e fa fetch POST a /upload.
+
+Avvio (sviluppo)
+1. Aprire cartella progetto: cd /d C:\ReactProjects\upload-react
+2. npm install
+3. npm run dev (o npm start)
+4. Aprire l'URL mostrato (es. http://localhost:5173)
+
+Backend consigliato
+Usare un endpoint POST /upload (es. Express + multer) per ricevere multipart/form-data e salvare i file (./uploads o storage cloud). Gestire CORS, limiti dimensione, validazione MIME e autenticazione.
+
+Migliorie suggerite
+- Progress bar per singolo file (XHR/axios).
+- Validazione client (tipo/size).
+- Persistenza ordine sul server.
+- Supporto mobile (dnd-kit) e accessibilità (ARIA, keyboard).
